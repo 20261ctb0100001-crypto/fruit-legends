@@ -90,7 +90,7 @@ explore.OnServerEvent:Connect(function(player)
     local p=profiles[player]
     if not p or #p.Team==0 then send(player,"Escolha um companheiro primeiro."); return end
     if encounters[player] then send(player,"Você já encontrou uma criatura selvagem!"); return end
-    local choices={"Embercub","Mossling","Aquaff"}
+    local choices={"Embercub","Mossling","Aquaff","Stonekin","Voltkit","Glimmerfin"}
     encounters[player]=createMonster(choices[rng:NextInteger(1,#choices)],rng:NextInteger(2,4))
     send(player,"Uma criatura selvagem apareceu!")
 end)
