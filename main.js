@@ -83,7 +83,11 @@ $('runBtn').onclick=()=>{if(state.busy)return;close('battleScreen');state.wild=n
 function interact(){if(!state.started)return;const d=player.position.distanceTo(npc.position);if(d<3.3){showToast('Pesquisadora Luma: siga a trilha ao norte e descubra novas criaturas!');return}if(player.position.distanceTo(new THREE.Vector3(14,0,-23))<7){showToast('Lago Azul: dizem que criaturas aquáticas aparecem por aqui.');return}showToast('Explore a Rota Verde para encontrar criaturas selvagens.')}
 window.addEventListener('keydown',e=>{state.keys[e.code]=true;if(e.code==='KeyE')interact();if(e.code==='Space'&&state.started&&onGround){verticalVelocity=8.5;onGround=false}});window.addEventListener('keyup',e=>state.keys[e.code]=false);
 $('mobileRun').addEventListener('touchstart',e=>{e.preventDefault();state.keys.ShiftLeft=true},{passive:false});$('mobileRun').addEventListener('touchend',()=>state.keys.ShiftLeft=false);
-$('mobileInteract').onclick=interact;\n$('mobileJump').addEventListener('pointerdown',e=>{e.preventDefault();if(state.started&&onGround){verticalVelocity=8.5;onGround=false}});\n$('mobileRun').addEventListener('pointerdown',e=>{e.preventDefault();state.keys.ShiftLeft=true});\n$('mobileRun').addEventListener('pointerup',()=>state.keys.ShiftLeft=false);\n$('mobileRun').addEventListener('pointerleave',()=>state.keys.ShiftLeft=false);
+$('mobileInteract').onclick=interact;
+$('mobileJump').addEventListener('pointerdown',e=>{e.preventDefault();if(state.started&&onGround){verticalVelocity=8.5;onGround=false}});
+$('mobileRun').addEventListener('pointerdown',e=>{e.preventDefault();state.keys.ShiftLeft=true});
+$('mobileRun').addEventListener('pointerup',()=>state.keys.ShiftLeft=false);
+$('mobileRun').addEventListener('pointerleave',()=>state.keys.ShiftLeft=false);
 const joy=$('joystick'),stick=$('stick');let joyId=null;
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);moveJoy(e)});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)moveJoy(e)});
