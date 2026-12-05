@@ -1,25 +1,30 @@
-# Monster World
+# Monster World — A Lenda Começa
 
-Aventura 3D original de exploração e captura de criaturas, feita para navegador (PC e celular) com Three.js. Não precisa de Roblox, Roblox Studio ou Fishstrap.
+Aventura 3D original para navegador, feita com Three.js. Não depende de Roblox.
 
-## Jogar
-- Abra o site publicado pelo GitHub Pages ou rode um servidor local simples na pasta.
+## Como jogar
+- Abra o site pelo GitHub Pages.
 - Clique em **Começar a jornada** e escolha Embercub, Mossling ou Aquaff.
-- No PC: WASD para andar, Shift para correr e E para interagir.
-- No celular: use o controle virtual no canto inferior esquerdo; os botões à direita correm e interagem.
-- Explore a região. Encontros selvagens acontecem durante a exploração; enfraqueça criaturas para tentar capturá-las.
-- A equipe aceita até quatro criaturas. Vitórias dão moedas e XP.
+- PC: WASD movimenta, Shift corre, Espaço pula e E conversa/interage.
+- Celular: joystick e botões na tela.
+- Explore as regiões, converse com NPCs, capture criaturas e monte uma equipe de até seis.
+- Em batalha: ataque, troque o companheiro, tente capturar criaturas enfraquecidas ou fuja de encontros selvagens.
+- O cuidador Bram recupera sua equipe; a pesquisadora Luma explica a jornada.
+- O progresso fica salvo no navegador deste dispositivo.
 
-## Sistemas desta primeira versão web
-- Cena 3D em terceira pessoa, vila, casas, trilhas, árvores, lago, colinas e iluminação.
-- Escolha de criatura inicial e equipe.
-- Exploração com teclado e controles touch.
-- Encontros, batalhas por turnos, HP, ataque, captura, moedas, XP e níveis.
-- Painéis de equipe e mapa regional.
-- Layout adaptável para desktop e celular.
+## Mundo
+Dez regiões planejadas e integradas ao mapa: Vila Aurora, Porto Coral, Bosque Antigo, Serra Cristal, Deserto Rubro, Cidade Neon, Vila Boreal, Ilhas Celestes, Vale Sombrio e Capital Lendária. Cada região tem bioma, paleta, criaturas e nível recomendado. Novas regiões são liberadas ao vencer desafios de líderes.
 
-## Próximas expansões planejadas
-Mais cidades e biomas (floresta densa, cavernas e praias), criaturas e modelos 3D próprios, animações, NPCs, missões, ginásios e insígnias, evolução, história, rivais, eventos, trocas e PvP. O progresso ainda é temporário nesta versão e reinicia ao recarregar.
+## Sistemas implementados nesta versão
+- Mundo 3D procedural com dez ambientes/regiões selecionáveis.
+- Personagem 3D em blocos, movimentação, corrida, salto e controles móveis.
+- Três parceiros iniciais e mais de quinze criaturas capturáveis.
+- Batalhas por turnos, vantagem elemental, troca de companheiros e captura com orbes.
+- Equipe de até seis criaturas, experiência, níveis e evolução dos iniciais.
+- NPCs, cuidador, desafios de líderes, missões, moedas, mapa e salvamento local.
+
+## Expansões futuras
+PvP online real, trocas entre jogadores, torneios multiplayer, história com cenas, modelos e animações exclusivos, áudio, missões mais profundas e chefes lendários ainda precisam de backend/serviços próprios. Não são anunciados como funcionais nesta build.
 
 ## Tecnologia
-Three.js via CDN e JavaScript nativo. A renderização usa WebGL 2 conforme a versão atual do Three.js.
+Three.js 0.170 via CDN, JavaScript nativo e GitHub Pages.
