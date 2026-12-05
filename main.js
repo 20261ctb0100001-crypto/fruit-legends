@@ -42,14 +42,26 @@ for(let i=0;i<16;i++){const h=new THREE.Mesh(new THREE.ConeGeometry(7+Math.rando
 // Decorative floating fireflies
 const particles=new THREE.Group();scene.add(particles);
 for(let i=0;i<50;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.045,6,6),new THREE.MeshBasicMaterial({color:0xffe7a0}));p.position.set((Math.random()-.5)*55,.5+Math.random()*5,-35+Math.random()*25);particles.add(p)}
-// Player character, built from stylized primitives
+// Avatar blocky original, inspirado no estilo de personagens de jogos sandbox
 const player=new THREE.Group();scene.add(player);
-const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.7,4,8),mat(0x315b82));body.position.y=1.05;body.castShadow=true;player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),mat(0xe9c39b));head.position.y=1.85;head.castShadow=true;player.add(head);
-const hair=new THREE.Mesh(new THREE.SphereGeometry(.4,12,8,0,Math.PI*2,0,Math.PI*.55),mat(0x49382f));hair.position.y=2.03;player.add(hair);
-const pack=new THREE.Mesh(new THREE.BoxGeometry(.5,.55,.24),mat(0xb56d3c));pack.position.set(0,1.15,.42);player.add(pack);
-const feet=[];for(const x of [-.22,.22]){const f=new THREE.Mesh(new THREE.BoxGeometry(.25,.22,.38),mat(0x263342));f.position.set(x,.16,0);player.add(f);feet.push(f)}
+const skin=mat(0xe8bd96), shirt=mat(0x2876a8), pants=mat(0x263b60), shoes=mat(0x202b38), hairMat=mat(0x49382f);
+function limb(w,h,d,material,x,y,z){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;player.add(mesh);return mesh}
+const torso=limb(.9,1.05,.46,shirt,0,1.35,0);
+const head=limb(.72,.72,.72,skin,0,2.28,0);
+const hair=limb(.76,.22,.76,hairMat,0,2.72,0);
+const leftArm=new THREE.Group();leftArm.position.set(-.57,1.78,0);player.add(leftArm);
+const leftArmMesh=new THREE.Mesh(new THREE.BoxGeometry(.32,.85,.34),shirt);leftArmMesh.position.y=-.37;leftArmMesh.castShadow=true;leftArm.add(leftArmMesh);
+const rightArm=new THREE.Group();rightArm.position.set(.57,1.78,0);player.add(rightArm);
+const rightArmMesh=new THREE.Mesh(new THREE.BoxGeometry(.32,.85,.34),shirt);rightArmMesh.position.y=-.37;rightArmMesh.castShadow=true;rightArm.add(rightArmMesh);
+const leftLeg=new THREE.Group();leftLeg.position.set(-.23,.82,0);player.add(leftLeg);
+const ll=new THREE.Mesh(new THREE.BoxGeometry(.36,.82,.4),pants);ll.position.y=-.39;ll.castShadow=true;leftLeg.add(ll);
+const leftShoe=new THREE.Mesh(new THREE.BoxGeometry(.38,.2,.55),shoes);leftShoe.position.set(0,-.82,-.05);leftShoe.castShadow=true;leftLeg.add(leftShoe);
+const rightLeg=new THREE.Group();rightLeg.position.set(.23,.82,0);player.add(rightLeg);
+const rl=new THREE.Mesh(new THREE.BoxGeometry(.36,.82,.4),pants);rl.position.y=-.39;rl.castShadow=true;rightLeg.add(rl);
+const rightShoe=new THREE.Mesh(new THREE.BoxGeometry(.38,.2,.55),shoes);rightShoe.position.set(0,-.82,-.05);rightShoe.castShadow=true;rightLeg.add(rightShoe);
+const feet=[leftLeg,rightLeg];
 player.position.set(0,0,7);
+let verticalVelocity=0, onGround=true;
 const shadow=new THREE.Mesh(new THREE.CircleGeometry(.55,20),new THREE.MeshBasicMaterial({color:0x263c31,transparent:true,opacity:.28}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.02;player.add(shadow);
 const npc=new THREE.Group();npc.position.set(0,0,-9);scene.add(npc);
 const npcBody=new THREE.Mesh(new THREE.CapsuleGeometry(.4,.7,4,8),mat(0x8d6bb4));npcBody.position.y=1.05;npc.add(npcBody);const npcHead=new THREE.Mesh(new THREE.SphereGeometry(.37,14,10),mat(0xe8c49e));npcHead.position.y=1.85;npc.add(npcHead);
@@ -69,16 +81,17 @@ $('attackBtn').onclick=()=>{if(state.busy||!state.wild)return;const a=state.team
 $('captureBtn').onclick=()=>{if(state.busy||!state.wild)return;const w=state.wild;if(state.team.length>=4){$('battleLog').textContent='Sua equipe está cheia!';return}if(w.hp<=w.maxHp*.48&&Math.random()<.72){state.team.push({...w,hp:Math.max(1,w.hp)});$('battleLog').textContent=w.name+' agora faz parte da sua equipe!';updateHud();state.busy=true;setTimeout(()=>{close('battleScreen');state.busy=false;state.wild=null},1500)}else{$('battleLog').textContent=w.hp>w.maxHp*.48?'A criatura ainda está forte. Enfraqueça-a antes!':'Ela escapou da captura!';}};
 $('runBtn').onclick=()=>{if(state.busy)return;close('battleScreen');state.wild=null;showToast('Você se afastou com segurança.')};$('closeBattle').onclick=()=>{if(!state.busy){close('battleScreen');state.wild=null}};
 function interact(){if(!state.started)return;const d=player.position.distanceTo(npc.position);if(d<3.3){showToast('Pesquisadora Luma: siga a trilha ao norte e descubra novas criaturas!');return}if(player.position.distanceTo(new THREE.Vector3(14,0,-23))<7){showToast('Lago Azul: dizem que criaturas aquáticas aparecem por aqui.');return}showToast('Explore a Rota Verde para encontrar criaturas selvagens.')}
-window.addEventListener('keydown',e=>{state.keys[e.code]=true;if(e.code==='KeyE')interact()});window.addEventListener('keyup',e=>state.keys[e.code]=false);
+window.addEventListener('keydown',e=>{state.keys[e.code]=true;if(e.code==='KeyE')interact();if(e.code==='Space'&&state.started&&onGround){verticalVelocity=8.5;onGround=false}});window.addEventListener('keyup',e=>state.keys[e.code]=false);
 $('mobileRun').addEventListener('touchstart',e=>{e.preventDefault();state.keys.ShiftLeft=true},{passive:false});$('mobileRun').addEventListener('touchend',()=>state.keys.ShiftLeft=false);
-$('mobileInteract').onclick=interact;
+$('mobileInteract').onclick=interact;\n$('mobileJump').addEventListener('pointerdown',e=>{e.preventDefault();if(state.started&&onGround){verticalVelocity=8.5;onGround=false}});\n$('mobileRun').addEventListener('pointerdown',e=>{e.preventDefault();state.keys.ShiftLeft=true});\n$('mobileRun').addEventListener('pointerup',()=>state.keys.ShiftLeft=false);\n$('mobileRun').addEventListener('pointerleave',()=>state.keys.ShiftLeft=false);
 const joy=$('joystick'),stick=$('stick');let joyId=null;
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);moveJoy(e)});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)moveJoy(e)});
 function moveJoy(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=31;if(len>max){dx=dx/len*max;dy=dy/len*max}stick.style.transform='translate('+dx+'px,'+dy+'px)';state.mobile.x=dx/max;state.mobile.z=dy/max}
 function endJoy(){joyId=null;state.mobile.x=0;state.mobile.z=0;stick.style.transform='translate(0,0)'}joy.addEventListener('pointerup',endJoy);joy.addEventListener('pointercancel',endJoy);
 let walk=0,encounterClock=0;
-function update(dt){if(!state.started||!ui.battle.classList.contains('hidden'))return;let x=(state.keys.KeyD?1:0)-(state.keys.KeyA?1:0)+state.mobile.x;let z=(state.keys.KeyS?1:0)-(state.keys.KeyW?1:0)+state.mobile.z;const len=Math.hypot(x,z);if(len>1){x/=len;z/=len}const running=state.keys.ShiftLeft||state.keys.ShiftRight;const speed=running?10:6.2;if(len>.05){player.position.x+=x*speed*dt;player.position.z+=z*speed*dt;player.position.x=THREE.MathUtils.clamp(player.position.x,-32,32);player.position.z=THREE.MathUtils.clamp(player.position.z,-38,22);player.rotation.y=Math.atan2(x,z);walk+=dt*11;feet[0].rotation.x=Math.sin(walk)*.55;feet[1].rotation.x=-Math.sin(walk)*.55;encounterClock+=dt}else{feet.forEach(f=>f.rotation.x=0)}
+function update(dt){if(!state.started||!ui.battle.classList.contains('hidden'))return;let x=(state.keys.KeyD?1:0)-(state.keys.KeyA?1:0)+state.mobile.x;let z=(state.keys.KeyS?1:0)-(state.keys.KeyW?1:0)+state.mobile.z;const len=Math.hypot(x,z);if(len>1){x/=len;z/=len}const running=state.keys.ShiftLeft||state.keys.ShiftRight;const speed=running?10:6.2;if(len>.05){player.position.x+=x*speed*dt;player.position.z+=z*speed*dt;player.position.x=THREE.MathUtils.clamp(player.position.x,-32,32);player.position.z=THREE.MathUtils.clamp(player.position.z,-38,22);player.rotation.y=Math.atan2(x,z);walk+=dt*(running?15:10);leftLeg.rotation.x=Math.sin(walk)*.65;rightLeg.rotation.x=-Math.sin(walk)*.65;leftArm.rotation.x=-Math.sin(walk)*.55;rightArm.rotation.x=Math.sin(walk)*.55;encounterClock+=dt}else{leftLeg.rotation.x=0;rightLeg.rotation.x=0;leftArm.rotation.x=0;rightArm.rotation.x=0}
+verticalVelocity-=22*dt;player.position.y+=verticalVelocity*dt;if(player.position.y<=0){player.position.y=0;verticalVelocity=0;onGround=true}
 if(encounterClock>13&&Math.random()<.018){encounterClock=0;startBattle()}
 const target=new THREE.Vector3(player.position.x,player.position.y+2.1,player.position.z+5.7);camera.position.lerp(new THREE.Vector3(player.position.x,7.8,player.position.z+10.5),1-Math.pow(.001,dt));camera.lookAt(target);
 marker.rotation.y+=dt*1.2;marker.position.y=2.8+Math.sin(performance.now()*.002)*.15;particles.children.forEach((p,i)=>p.position.y=.7+Math.sin(performance.now()*.001+i)*.5)}
