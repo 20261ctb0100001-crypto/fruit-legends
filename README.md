@@ -17,7 +17,10 @@ Dez regiões planejadas e integradas ao mapa: Vila Aurora, Porto Coral, Bosque A
 
 ## Sistemas implementados nesta versão
 - Mundo 3D procedural com dez ambientes/regiões selecionáveis.
-- Personagem 3D em blocos, movimentação, corrida, salto e controles móveis.
+- Personagem 3D estilizado, movimentação, corrida, salto e controles móveis.
+- Criaturas originais modeladas proceduralmente em 3D, com silhuetas por elemento, detalhes, aura e animações de repouso.
+- Arena de batalha 3D com iluminação, plataformas e modelos dos dois combatentes.
+- Textura procedural de terreno e materiais com acabamento mais natural.
 - Três parceiros iniciais e mais de quinze criaturas capturáveis.
 - Batalhas por turnos, vantagem elemental, troca de companheiros e captura com orbes.
 - Equipe de até seis criaturas, experiência, níveis e evolução dos iniciais.
