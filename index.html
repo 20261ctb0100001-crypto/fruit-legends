@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101c2c">
+  <title>Monster World</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" class="hidden">
+    <div class="brand"><span class="brand-mark">✦</span><div><b>MONSTER WORLD</b><small>AVENTURA • CAPTURA • EVOLUÇÃO</small></div></div>
+    <div class="player-card"><span id="playerName">AVENTUREIRO</span><strong>Nv. <span id="playerLevel">1</span></strong><div class="xp-track"><i id="xpBar"></i></div></div>
+    <div class="currency">◈ <span id="coins">120</span></div>
+    <button id="teamBtn" class="glass-btn">✦ EQUIPE <span id="teamCount">1/4</span></button>
+    <button id="mapBtn" class="glass-btn">⌖ MAPA</button>
+    <div id="toast" class="toast"></div>
+    <div class="controls-hint">WASD mover · Espaço correr · E interagir</div>
+  </div>
+  <div id="startScreen" class="screen">
+    <div class="start-panel">
+      <div class="eyebrow">UM NOVO MUNDO ESPERA POR VOCÊ</div>
+      <h1>MONSTER<br><em>WORLD</em></h1>
+      <p>Explore terras desconhecidas, conheça criaturas extraordinárias e forme sua equipe lendária.</p>
+      <button id="startBtn" class="primary-btn">COMEÇAR A JORNADA <span>→</span></button>
+      <div class="start-foot">MUNDO 3D • PC E CELULAR</div>
+    </div>
+    <div class="start-orb orb-one"></div><div class="start-orb orb-two"></div>
+  </div>
+  <div id="starterScreen" class="screen hidden">
+    <div class="modal-panel starter-panel">
+      <div class="eyebrow">SUA JORNADA COMEÇA AQUI</div><h2>Escolha seu primeiro companheiro</h2>
+      <p>Todo grande treinador começa com uma amizade.</p>
+      <div class="starter-grid">
+        <button class="starter-card fire" data-starter="Embercub"><div class="creature-art">🔥</div><b>EMBERCUB</b><small>FOGO · Atacante</small><span>Corajoso e cheio de energia.</span></button>
+        <button class="starter-card nature" data-starter="Mossling"><div class="creature-art">🌿</div><b>MOSSLING</b><small>NATUREZA · Equilibrado</small><span>Calmo, resistente e leal.</span></button>
+        <button class="starter-card water" data-starter="Aquaff"><div class="creature-art">💧</div><b>AQUAFF</b><small>ÁGUA · Defensor</small><span>Esperto e surpreendentemente forte.</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="battleScreen" class="screen hidden">
+    <div class="battle-panel">
+      <div class="battle-top"><span>ENCONTRO SELVAGEM</span><button id="closeBattle">✕</button></div>
+      <div class="battle-stage"><div class="battle-creature wild"><div id="wildArt">🪨</div><b id="wildName">STONEKIN</b><small id="wildType">TERRA · Nv. 2</small><div class="hp"><i id="wildHp"></i></div></div><div class="battle-vs">VS</div><div class="battle-creature ally"><div id="allyArt">🔥</div><b id="allyName">EMBERCUB</b><small id="allyType">FOGO · Nv. 1</small><div class="hp"><i id="allyHp"></i></div></div></div>
+      <div id="battleLog">Uma criatura selvagem apareceu!</div>
+      <div class="battle-actions"><button id="attackBtn" class="primary-btn">✦ ATAQUE</button><button id="captureBtn" class="secondary-btn">◉ CAPTURAR</button><button id="runBtn" class="secondary-btn">FUGIR</button></div>
+    </div>
+  </div>
+  <div id="teamScreen" class="screen hidden"><div class="modal-panel"><button class="modal-close" data-close="teamScreen">✕</button><div class="eyebrow">SEUS COMPANHEIROS</div><h2>Minha equipe</h2><div id="teamList"></div></div></div>
+  <div id="mapScreen" class="screen hidden"><div class="modal-panel map-panel"><button class="modal-close" data-close="mapScreen">✕</button><div class="eyebrow">REGIÃO DE AURORA</div><h2>Mapa da região</h2><div class="map-art"><div class="map-label town">✦ VILA AURORA</div><div class="map-path"></div><div class="map-label forest">♣ ROTA VERDE</div><div class="map-label lake">◉ LAGO AZUL</div><div class="map-label beach">≈ COSTA BRILHANTE</div><div class="map-you">VOCÊ ESTÁ AQUI</div></div><p>Continue pela trilha ao norte para descobrir novas áreas.</p></div></div>
+  <div id="mobileControls" class="hidden"><div id="joystick"><div id="stick"></div></div><button id="mobileRun">⇧</button><button id="mobileInteract">E</button></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
