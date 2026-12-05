@@ -69,6 +69,29 @@ const treeColor=state.region==='boreal'?0x9db9c3:state.region==='rubro'?0x92734b
 for(let i=0;i<45;i++){let x=(Math.random()-.5)*90,z=(Math.random()-.5)*100;if(Math.abs(x)<10)continue;tree(world,x,z,.75+Math.random()*.75,treeColor)}
 for(let i=0;i<9;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.5+Math.random()*1.2),material(state.region==='cristal'?0x9bd7df:0x89948a));rock.position.set((Math.random()-.5)*60,.3,(Math.random()-.5)*70);rock.scale.y=.65;world.add(rock)}
 // Landmark for each region
+// Elementos arquitetônicos e naturais exclusivos de cada região
+if(state.region==='coral'){
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(150,35),material(0x329eb2,.3));sea.rotation.x=-Math.PI/2;sea.position.set(0,.03,-53);world.add(sea);
+ for(let i=0;i<12;i++){const palm=new THREE.Group();palm.position.set((Math.random()-.5)*65,0,(Math.random()-.5)*80);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.24,4,7),material(0x9b7048));trunk.position.y=2;palm.add(trunk);for(let j=0;j<6;j++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.22,3,5),material(0x348c62));leaf.position.y=4;leaf.rotation.z=j*Math.PI/3;leaf.rotation.x=1.15;palm.add(leaf)}world.add(palm)}
+}
+if(state.region==='cristal'||state.region==='boreal'){
+ for(let i=0;i<24;i++){const crystal=new THREE.Mesh(new THREE.ConeGeometry(.6+Math.random()*.8,2.5+Math.random()*4,6),material(state.region==='cristal'?0x83d5e6:0xd8e7ed,.28));crystal.position.set((Math.random()-.5)*75,1.3,(Math.random()-.5)*85);crystal.rotation.z=(Math.random()-.5)*.2;world.add(crystal)}
+}
+if(state.region==='rubro'){
+ for(let i=0;i<22;i++){const x=(Math.random()-.5)*75,z=(Math.random()-.5)*85;const cactus=new THREE.Group();const stem=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,2.7,7),material(0x4e8654));stem.position.y=1.35;cactus.add(stem);for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,1.2,6),material(0x4e8654));arm.position.set(side*.38,1.25,0);arm.rotation.z=side*-.65;cactus.add(arm)}cactus.position.set(x,0,z);world.add(cactus)}
+}
+if(state.region==='neon'||state.region==='capital'){
+ for(let i=0;i<12;i++){const x=(Math.random()-.5)*75,z=-20-Math.random()*70,h=8+Math.random()*18;const tower=meshBox(world,x,h/2,z,4+Math.random()*3,h,4+Math.random()*3,state.region==='neon'?0x354e69:0xc0b18a);for(let y=2;y<h;y+=3)meshBox(world,x,y,z-2.05,2.5,.22,.08,state.region==='neon'?0x52d7e0:0xf2d28a)}
+}
+if(state.region==='ilhas'){
+ for(let i=0;i<7;i++){const island=new THREE.Mesh(new THREE.DodecahedronGeometry(4+Math.random()*3,1),material(0x789b77));island.position.set((Math.random()-.5)*75,9+Math.random()*8,-15-Math.random()*70);island.scale.y=.45;world.add(island);const top=new THREE.Mesh(new THREE.SphereGeometry(2.4,10,8),material(0x4c936b));top.position.set(island.position.x,island.position.y+1.6,island.position.z);world.add(top)}
+}
+if(state.region==='sombrio'){
+ for(let i=0;i<14;i++){const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.35,.8,4+Math.random()*5,6),new THREE.MeshStandardMaterial({color:0x34394e,emissive:0x171d3b}));pillar.position.set((Math.random()-.5)*75,2,(Math.random()-.5)*85);world.add(pillar);const orb=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),new THREE.MeshBasicMaterial({color:0x9b82ed}));orb.position.set(pillar.position.x,pillar.position.y+3,pillar.position.z);world.add(orb)}
+}
+if(state.region==='capital'){
+ const castle= new THREE.Group();meshBox(castle,0,4,-36,16,8,8,0xd7c9a4);for(const x of [-7,7]){const tower=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.8,13,8),material(0xd4c29b));tower.position.set(x,6,-36);castle.add(tower);const cap=new THREE.Mesh(new THREE.ConeGeometry(2,3,8),material(0x8d5260));cap.position.set(x,14,-36);castle.add(cap)}world.add(castle)
+}
 const landmark=new THREE.Mesh(new THREE.TorusKnotGeometry(2.1,.38,90,12),new THREE.MeshStandardMaterial({color:0xf0cb79,metalness:.55,roughness:.28,emissive:0x453015}));landmark.position.set(0,5,-35);world.add(landmark);
 npc(world,0,-8,'Luma','guide',0x8d6bb4);npc(world,-12,2,'Bram','healer',0x4b9d83);npc(world,12,-3,'Kael','leader',0xb77b53);
 for(let i=0;i<5;i++){const mark=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),material(0xecd17b));mark.position.set((Math.random()-.5)*35,.7,-23-Math.random()*40);world.add(mark);monsterMarkers.push(mark)}
